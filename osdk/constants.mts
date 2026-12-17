@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-2211" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-221-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.rubbertyreplantoperations" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic2211" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic2211" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Tyre Plant Operations Ontology" as const;
-export const ONTOLOGY_SUMMARY = "An ontology for rubber tyre and tube manufacturing plant operations coordination, covering production batches, maintenance scheduling, safety concerns, and shipment logistics." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/rubber-tyre-plant-operations-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-2211 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-2211: cloud-itonami-isic-2211: Manufacture of rubber tyres and tubes" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic2211ToRepositoryAnchor",
+    "fromObject": "Isic2211SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic2211ToCanonicalParent",
+    "fromObject": "Isic2211SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 10 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-2211-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ProductionBatch": "entityId",
-  "MaintenanceSchedule": "entityId",
-  "SafetyConcern": "entityId",
-  "ShipmentOrder": "entityId",
-  "OperatorIdentity": "entityId",
-  "AuditLedgerEntry": "entityId"
+  "Isic2211SchemeEntry": "schemeEntryId",
+  "Isic2211ConceptNode": "conceptNodeId",
+  "Isic2211CrosswalkEdge": "crosswalkEdgeId",
+  "Isic2211Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "log-production-batch": {
-    "objectType": "ProductionBatch",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic2211SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "schedule-maintenance": {
-    "objectType": "MaintenanceSchedule",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic2211ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "flag-safety-concern": {
-    "objectType": "SafetyConcern",
-    "primaryKey": "entityId"
-  },
-  "coordinate-shipment": {
-    "objectType": "ShipmentOrder",
-    "primaryKey": "entityId"
-  },
-  "resolve-safety-concern": {
-    "objectType": "SafetyConcern",
-    "primaryKey": "entityId"
-  },
-  "record-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic2211CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
