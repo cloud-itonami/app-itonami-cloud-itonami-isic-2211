@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SafetyConcern } from './SafetyConcern.js';
-import type { ShipmentOrder } from './ShipmentOrder.js';
-import type { MaintenanceSchedule } from './MaintenanceSchedule.js';
+import type { Isic2211SchemeEntry } from './Isic2211SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProductionBatch {
+export namespace Isic2211Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'defectRate'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'loadIndex'
-    | 'logTimestamp'
-    | 'quantity'
-    | 'tyreCategory'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly includedBatches: ShipmentOrder.ObjectSet;
-    readonly maintenanceSchedules: $SingleLinkAccessor<MaintenanceSchedule>;
-    readonly relatedBatches: SafetyConcern.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2211SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,21 +52,9 @@ export namespace ProductionBatch {
     /**
      *   property status: active
      *
-     *   display name: 'DefectRate'
-     */
-    readonly defectRate: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -79,33 +70,39 @@ export namespace ProductionBatch {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoadIndex'
+     *   display name: 'ReceiptId'
      */
-    readonly loadIndex: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LogTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly logTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Quantity'
+     *   display name: 'RootCid'
      */
-    readonly quantity: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TyreCategory'
+     *   display name: 'SchemeEntryId'
      */
-    readonly tyreCategory: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,38 +115,44 @@ export namespace ProductionBatch {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProductionBatch, ProductionBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2211Receipt, Isic2211Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionBatch.Props = keyof ProductionBatch.Props,
-  > = $Osdk.Instance<ProductionBatch, OPTIONS, K>;
+    K extends keyof Isic2211Receipt.Props = keyof Isic2211Receipt.Props,
+  > = $Osdk.Instance<Isic2211Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionBatch.Props = keyof ProductionBatch.Props,
+    K extends keyof Isic2211Receipt.Props = keyof Isic2211Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProductionBatch extends $ObjectTypeDefinition {
+export interface Isic2211Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProductionBatch';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2211Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProductionBatch.ObjectSet;
-    props: ProductionBatch.Props;
-    linksType: ProductionBatch.Links;
-    strictProps: ProductionBatch.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ProductionBatch';
-    description: 'A single manufacturing batch of tyres or tubes logged during plant operations, tracking category, load index, quantity, and defect rate.';
-    displayName: 'Production Batch';
+    objectSet: Isic2211Receipt.ObjectSet;
+    props: Isic2211Receipt.Props;
+    linksType: Isic2211Receipt.Links;
+    strictProps: Isic2211Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2211Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2211.';
+    displayName: 'ISIC-2211 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,20 +160,24 @@ export interface ProductionBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      includedBatches: $ObjectMetadata.Link<ShipmentOrder, true>;
-      maintenanceSchedules: $ObjectMetadata.Link<MaintenanceSchedule, false>;
-      relatedBatches: $ObjectMetadata.Link<SafetyConcern, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic2211SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,21 +187,9 @@ export interface ProductionBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DefectRate'
-       */
-      defectRate: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,33 +205,39 @@ export interface ProductionBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoadIndex'
+       *   display name: 'ReceiptId'
        */
-      loadIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LogTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      logTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Quantity'
+       *   display name: 'RootCid'
        */
-      quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TyreCategory'
+       *   display name: 'SchemeEntryId'
        */
-      tyreCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,22 +250,28 @@ export interface ProductionBatch extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ProductionBatch';
+    rid: 'ri.Isic2211Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProductionBatch = {
+export const Isic2211Receipt = {
   type: 'object',
-  apiName: 'ProductionBatch',
+  apiName: 'Isic2211Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProductionBatch',
+    rid: 'ri.Isic2211Receipt',
   },
-} satisfies ProductionBatch & { internalDoNotUseMetadata: { rid: string } } as ProductionBatch;
+} satisfies Isic2211Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2211Receipt;
